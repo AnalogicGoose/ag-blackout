@@ -1,4 +1,10 @@
-# AG: Blackout
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.svg" />
+    <img src="docs/assets/hero-light.svg" alt="AG: Blackout. Hack a machine that feels real." width="100%" />
+  </picture>
+</p>
 
 **AG: Blackout** is a terminal/TUI hacking simulator built in Rust with [Ratatui](https://ratatui.rs/) and [Crossterm](https://github.com/crossterm-rs/crossterm).
 
