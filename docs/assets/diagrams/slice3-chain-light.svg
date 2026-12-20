@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="738" viewBox="0 0 1200 738" fill="none" role="img" aria-label="Slice 3 privilege escalation chain">
+  <rect width="1200" height="738" rx="28" fill="#F5F5F7" />
+  <rect x="250.0" y="56" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="87.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>Accept</tspan><tspan> contract</tspan></text>
+  <line x1="600.0" y1="108" x2="600.0" y2="132" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 130 L600.0 138 L605.0 130 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="138" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="169.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>connect</tspan><tspan> as</tspan><tspan> guest</tspan></text>
+  <line x1="600.0" y1="190" x2="600.0" y2="214" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 212 L600.0 220 L605.0 212 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="220" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="251.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>find</tspan><tspan> and</tspan><tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15"> cat</tspan><tspan> readable</tspan><tspan> config</tspan></text>
+  <line x1="600.0" y1="272" x2="600.0" y2="296" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 294 L600.0 302 L605.0 294 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="302" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="333.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>Knowledge</tspan><tspan> records</tspan><tspan> admin</tspan><tspan> credential</tspan></text>
+  <line x1="600.0" y1="354" x2="600.0" y2="378" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 376 L600.0 384 L605.0 376 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="384" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="415.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15">su</tspan><tspan> to</tspan><tspan> admin</tspan></text>
+  <line x1="600.0" y1="436" x2="600.0" y2="460" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 458 L600.0 466 L605.0 458 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="466" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="497.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="15">sudo</tspan><tspan> download</tspan><tspan> protected</tspan><tspan> resource</tspan></text>
+  <line x1="600.0" y1="518" x2="600.0" y2="542" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 540 L600.0 548 L605.0 540 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="548" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#D2D2D7" stroke-width="1" />
+  <text x="274.0" y="579.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>file</tspan><tspan> lands</tspan><tspan> on</tspan><tspan> local</tspan><tspan> device</tspan></text>
+  <line x1="600.0" y1="600" x2="600.0" y2="624" stroke="#D2D2D7" stroke-width="1.5" />
+  <path d="M595.0 622 L600.0 630 L605.0 622 Z" fill="#D2D2D7" />
+  <rect x="250.0" y="630" width="700" height="52" rx="14" fill="#FFFFFF" stroke="#0071E3" stroke-width="1.5" />
+  <text x="274.0" y="661.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" fill="#1D1D1F"><tspan>active</tspan><tspan> ObtainResource</tspan><tspan> contract</tspan><tspan> resolves</tspan><tspan> and</tspan><tspan> pays</tspan><tspan> once</tspan></text>
+</svg>
