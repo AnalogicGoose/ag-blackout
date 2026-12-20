@@ -8,6 +8,17 @@ AG: Blackout ships as a CLI/TUI game first (Rust, Ratatui/Crossterm). That CLI v
 
 A larger, more ambitious graphical version is planned for Godot later. It's a bigger game (visual network topology, multiple windows/panels, file browsers, contract boards, per-software interfaces, system monitoring, richer contextual interaction) — but it is not a different game underneath. Both clients present the same simulation:
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/core-clients-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/core-clients-light.svg" />
+    <img src="assets/diagrams/core-clients-light.svg" alt="AG: Blackout Core feeding the CLI Client and the Godot Client" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
+
 ```text
                  AG: Blackout Core
               Simulation + Gameplay state and rules
@@ -19,6 +30,8 @@ A larger, more ambitious graphical version is planned for Godot later. It's a bi
              │                   │
        Text interaction     Graphical UI
 ```
+
+</details>
 
 **Design test for every new system:** if the CLI disappeared tomorrow and Godot became the only client, would this system still make sense? If yes, it belongs in the core. If it only exists because a terminal needs to parse or display something, it belongs in the CLI client layer.
 
@@ -95,6 +108,17 @@ Multiple job categories can coexist without rigid classes: hacking/security, pro
 
 Goal: prove the whole loop works end to end — contract → device → network → OS seam → resolution → reward — without demonstrating every future hacking mechanic.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/slice1-stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/slice1-stack-light.svg" />
+    <img src="assets/diagrams/slice1-stack-light.svg" alt="Slice 1: Player Device, AG Linux, Network, Target Device, AG Linux, target resource" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
+
 ```text
 Player Device
       │
@@ -109,7 +133,20 @@ Target Device
  target resource
 ```
 
+</details>
+
 Flow:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/slice1-flow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/slice1-flow-light.svg" />
+    <img src="assets/diagrams/slice1-flow-light.svg" alt="Slice 1 flow from Accept contract to Reward" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
 
 ```text
 Accept contract
@@ -131,6 +168,8 @@ Contract resolved
 Reward (economy balance increases)
 ```
 
+</details>
+
 Decisions locked for Slice 1 specifically (later slices can revisit any of these):
 
 - **Exfiltration, not mere proof-of-access.** "Obtain the resource" means actually copying it back to the player's own device (`download <remote-path> [local-path]`, which reads it off the target and writes it into the local device) — a `cat` on the target no longer satisfies a contract by itself. `download` is the one scp-equivalent for now, and it follows `cp`/`scp`'s own destination rule: the optional `local-path` resolves against the *local* session's cwd (not wherever `connect` currently has you); if it names an *existing* local directory, the file lands inside it under the remote file's basename, otherwise it's used as the exact destination filename (a non-existent path is never auto-created as a directory — `mkdir` it first if that's what's wanted); with no `local-path` given at all it lands under local `$HOME` by the remote file's basename. No recursive/directory transfer.
@@ -147,6 +186,17 @@ Decisions locked for Slice 1 specifically (later slices can revisit any of these
 
 Slice 1 proved the technical loop (contract → device → network → OS seam → resolution → reward). It didn't prove the game is a *hacking* game — the player never investigates anything, because every contract already names the target and hands over its password. Slice 2's goal is narrower than it sounds: prove that a contract can describe an **outcome** ("obtain this org's customer database") without describing the **path** to it, and that the player can recover that path using systems that already exist (`Network`, `UserDatabase`, `ServiceRegistry`, `PackageManager`) plus exactly two new ones (`Organization`, `Knowledge`).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/slice2-organization-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/slice2-organization-light.svg" />
+    <img src="assets/diagrams/slice2-organization-light.svg" alt="Organization Meridian Analytics owning meridian-web01 and meridian-db01" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
+
 ```text
 Organization ("Meridian Analytics")
       │
@@ -158,7 +208,20 @@ Organization ("Meridian Analytics")
                            leaked credential is reused here)
 ```
 
+</details>
+
 Flow:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/slice2-flow-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/slice2-flow-light.svg" />
+    <img src="assets/diagrams/slice2-flow-light.svg" alt="Slice 2 flow from Accept a Guided contract to Reward" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
 
 ```text
 Accept a Guided contract ("obtain the customer database" + a coarse hint,
@@ -184,6 +247,8 @@ download the required resource
     ↓
 Objective satisfied → Contract resolved → Reward
 ```
+
+</details>
 
 Decisions locked for Slice 2:
 
@@ -219,12 +284,25 @@ One new Directed contract is enough for this slice. Its briefing gives the targe
 
 The planned authored target is `audit-vault01`. Its Directed contract names `/root/recovery.key` and points the player toward `/etc/backup-agent.conf`; the latter is readable by `guest` and contains the target-specific `admin` password. The key remains inaccessible to both `guest` and `admin` until a privileged `download`. This adds one job after the existing Slice 2 Guided job, preserving the earlier contract ids.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/slice3-chain-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/diagrams/slice3-chain-light.svg" />
+    <img src="assets/diagrams/slice3-chain-light.svg" alt="Slice 3 chain from Accept contract to the contract resolving" width="100%" />
+  </picture>
+</p>
+
+<details>
+<summary>Text version</summary>
+
 ```text
 Accept contract → connect as guest → find and cat readable config
     → Knowledge records admin credential → su to admin
     → sudo download protected resource → file lands on local device
     → active ObtainResource contract resolves and pays once
 ```
+
+</details>
 
 The player may also disconnect and reconnect directly as the discovered admin; that is a valid use of the same credential. Root access is still required for the protected file. The contract checks the outcome, not whether the player typed `su` specifically.
 
